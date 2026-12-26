@@ -1,0 +1,6 @@
+name = "zagrebExtrema"
+version = "1.0.0"
+defaultTargets = ["Zagreb"]
+
+[[lean_lib]]
+name = "Zagreb"

@@ -1,0 +1,499 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=25mm,headheight=14pt,headsep=11pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{RGB}{23,52,76}
+\definecolor{quiet}{RGB}{68,82,99}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={The minimum multiplicative sum Zagreb index of trees with prescribed leaves}]{hyperref}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2.3pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@note{%
+  \def\@oddhead{\small\color{quiet}\itshape Multiplicative sum Zagreb index of trees\hfil
+    \normalfont\small\color{quiet}27 December 2026}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\small\color{quiet}\thepage\hfil}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\result}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\newcommand{\finish}{\unskip\nobreak\hfill$\square$\par}
+\newcommand{\Z}{\Pi_1^*}
+\newcommand{\rr}{\rho}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} The minimum multiplicative sum Zagreb index\\[4pt]
+of trees with prescribed leaves\par}
+\medskip
+{\small\color{quiet} Research draft for independent review \quad$\cdot$\quad 27 December 2026}
+\end{center}
+\begin{abstract}
+We determine the minimum multiplicative sum Zagreb index of a tree on
+$n$ vertices with $\ell$ leaves for $13\ell\le 9n+6$ and for stars, without restricting
+the maximum degree. This includes every pair for which a tree of maximum
+degree at most four is feasible. The first such pair for which every
+minimizer requires degree five is $(68,46)$. We characterize equality
+by counts of edges of each degree type. A simpler bound for any number
+of leaves gives the first four distinct values for $n\ge7$, including
+the third value conjectured by Eliasi, Iranmanesh and Gutman.
+\end{abstract}
+\heading{Introduction}
+
+Let $T$ be a tree of order $n\ge3$ with $\ell$ leaves. For a vertex
+$v$ let $d_v$ denote its degree. We study
+\[
+ \Z(T)=\prod_{uv\in E(T)}(d_u+d_v),\qquad
+ R(T)=\frac{\Z(T)}{4^{n-1}} .
+\]
+A branch vertex has degree at least three. For a tree with a branch
+vertex, an arm is a path from a leaf to the first branch vertex met.
+An arm is long if it has at least two edges. A chemical tree has
+maximum degree at most four.
+
+Eliasi, Iranmanesh and Gutman \cite{EIG} studied the two smallest
+values and conjectured the third. Xu and Das \cite[Theorem~3.5]{XD}
+also considered low values. Their family with a unique degree-three
+vertex and no higher degrees contains three distinct values when
+$n\ge7$. Interpreted for every member of that family, the lower comparison
+in their theorem largely anticipates the ordering. Their proof uses
+a transformation to some member of the family. We give a direct
+bound distinguishing the three arm patterns in Section~2.
+Xu et al.\ \cite[Theorem~2.3]{XLLH} revisited the second minimum.
+Du and Sun \cite{DS} studied fixed order and leaf count for chemical
+trees, including applications to the multiplicative sum Zagreb index.
+Our main question is when allowing higher degrees changes the minimum.
+We derive both sides of the comparison below.
+
+Put $k=n-\ell$, the number of nonleaves. In a chemical tree,
+$\ell-2=\sum_{d_v\ge3}(d_v-2)\le2k$. Conversely every admissible
+$\ell\le2k+2$ permits a chemical tree. The constructions below prove
+this directly. Our solution extends to $4\ell\le9k+6$, including all
+chemical cases for $k\ge2$. The case $k=1$ is simply the star.
+
+\newpage
+\heading{A sharp leaf bound and the four smallest values}
+
+\result{Theorem 1.}
+Let $\ell\ge3$ and put $q=\min\{\ell,n-2\ell+2\}$. Then
+\begin{equation}\label{leaf}
+ R(T)\ge (15/16)^q(3/2)^{\ell-3}.
+\end{equation}
+If $n\ge2\ell-2$, equality is attained. It holds exactly when every
+branch vertex has degree three, the branch vertices induce a tree,
+and there are $q$ long arms. A single vertex counts as a tree.
+
+\noindent\emph{Proof.}
+Charge each end of an edge the factor $a_1=3/4$ for a leaf, or
+$a_d=\sqrt{d/2}$ for degree $d\ge2$. Then
+$(i+j)/4\ge a_i a_j$ for all possible edge types, by the arithmetic
+and geometric mean inequality for $i,j\ge2$ and direct comparison
+for $i=1$. Every arm contributes an extra factor at least
+$c=5/(2\sqrt6)$ on its last edge. Indeed, for branch degree $d\ge3$
+the ratios on long and short arms are respectively
+\[
+ \frac{d+2}{2\sqrt{2d}}\ge c,\qquad
+ \frac{d+1}{3\sqrt{d/2}}\ge \frac{16}{15}c .
+\]
+Both are increasing in $d$ and the last edges are distinct.
+
+Set $u=\sum_{d_v\ge3}(d_v-3)$. There are $\ell-2-u$ branch vertices
+and $n-2\ell+2+u$ vertices of degree two. For each $d\ge3$,
+\[
+ (d/2)^{d/2}\ge(3/2)^{3(d-2)/2}(32/27)^{d-3}.
+\]
+This is equality at 3 and 4 and follows thereafter from the convexity
+of $x\log(x/2)$. If $b$ is the number of long arms, then $b\le q+u$.
+Multiplication gives
+\[
+ R(T)\ge(15/16)^b(3/2)^{\ell-3}(32/27)^u
+ \ge(15/16)^q(3/2)^{\ell-3}(10/9)^u .
+\]
+Equality requires $u=0$, $b=q$, and no degree-two vertex on a path
+between branch vertices, by strictness at a $(2,3)$ edge outside
+the arms. These conditions suffice. For $q\ge0$, take a path on
+$\ell-2$ branch vertices, complete their degrees to three with
+leaves, and distribute the degree-two vertices over $q$ arms. \finish
+
+\result{Corollary 2.}
+For $n\ge7$, the first four distinct values of $R$ are
+\[
+ 9/16,\qquad (15/16)^3,\qquad (15/16)^2,\qquad 15/16 .
+\]
+Indeed a path gives the first. Three leaves force a single branch
+of degree three, with $b=3,2,1$ giving exactly the next three values.
+For $\ell\ge4$ the bound $(15/16)^\ell(3/2)^{\ell-3}$ exceeds one.
+The third class has one short and two long arms. This is precisely
+$U(n,t)$ for $2<t<n-2$ in \cite[p.~228]{EIG}. \finish
+
+\newpage
+\heading{The remaining range and its change of degree}
+
+Write $e_{ij}$ for the number of edges with endpoint degrees $i,j$,
+where $i\le j$. From now on assume
+\[
+ h=\ell-2-k>0,\qquad m=k-h,\qquad L=2h-m+2 .
+\]
+Here $m$ may be negative. In a tree with all nonleaves of degree
+three or four, $m,h$ would be the numbers of these vertices.
+
+\result{Theorem 3.}
+Assume either $h\le k$ or $4h\le5k-2$. The minimum is the product
+$\prod_{i\le j}(i+j)^{e_{ij}}$ for the edge counts below. The
+minimizers are exactly the trees with those counts. All unlisted
+counts are zero.
+
+\smallskip
+\noindent\textit{Case I.} If $L\le0$, the counts are
+\[
+ e_{13}=\ell,\qquad e_{33}=-L,\qquad e_{34}=2h+2,\qquad e_{44}=h-1.
+\]
+
+\noindent\textit{Case II.} If $L>0$, put
+\[
+ H=\left\lfloor\min\{L/2,(h-2)/5\}\right\rfloor,\qquad
+ t=\begin{cases}
+ H & \text{if }m<0\text{ or }H\ge4,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+There are $m+t,h-2t,t$ nonleaves of degrees $3,4,5$ respectively.
+The counts are
+\[
+ e_{13}=2(m+t),\qquad e_{14}=L-2t,\qquad e_{34}=m+t,
+\]
+\[
+ (e_{44},e_{45},e_{55})=
+ \begin{cases}
+ (h-1,0,0) & t=0,\\
+ (h-5t-2,3t+2,t-1) & t>0.
+ \end{cases}
+\]
+
+\result{Constructions.}
+In Case I, take a path of $h$ vertices destined for degree four.
+At the $2h+2$ free positions attach nonempty chains dividing the
+$m$ degree-three vertices between them. Complete degree three by
+attaching leaves. In Case II with $t=0$, use the same path and give
+$m$ of the free positions a degree-three neighbor with two leaves.
+Fill all other positions with leaves.
+
+For $t>0$ start with a path of $t$ vertices of final degree five.
+Its $3t+2$ free positions receive nonempty chains of degree-four
+vertices, using $h-2t$ in total. This is possible since $5t\le h-2$.
+The degree-four vertices have $2h-t+2$ free positions. Give $m+t$
+of them a degree-three neighbor with two leaves, and fill the
+remaining $L-2t$ positions with leaves. If $m<0$, then
+$4h\le5k-2$ implies $(h-2)/5\ge-m$, and $L/2\ge-m$ since
+$m=k-h$. Thus $t\ge-m$ as required.
+
+\newpage
+\heading{Endpoint weights and the proof of Case I}
+
+Let $n_d$ be the number of vertices of degree $d$ and
+$N_j=\sum_{d\ge j} n_d$. The nonleaves have total degree
+$2k+\ell-2=3k+h$, so $N_4>0$. Suppose that positive weights $p_i$
+and factors $0<\theta,\xi\le1$ satisfy
+\begin{equation}\label{edge}
+ i+j\ge p_i p_j\,
+ \theta^{[i,j\ge4]}\xi^{[i,j\ge5]}
+\end{equation}
+on all edge types, where each bracket indicates that both degrees
+meet the condition. The subgraph induced by the vertices of degree
+at least $j$ is a forest, with at most $N_j-1$ edges when nonempty.
+Consequently, with
+\[
+ Q_d=p_d^d\theta^{[d\ge4]}\xi^{[d\ge5]},
+\]
+we have
+\begin{equation}\label{master}
+ \Z(T)\ge p_1^\ell\theta^{-1}\xi^{-[N_5>0]}
+             \prod_{d\ge2}Q_d^{n_d}.
+\end{equation}
+If a factor is strictly less than one, equality requires its
+corresponding nonempty induced forest to be connected.
+
+\result{Proof of Case I.}
+Use
+\[
+ p_1=4/\sqrt6,\quad p_2=3\sqrt6/4,\quad p_3=\sqrt6,\quad
+ p_d=7\sqrt{d/24}\quad(d\ge4),\qquad
+ \theta=48/49,\quad \xi=1.
+\]
+For $i,j\ge4$ the right side of \eqref{edge} is $2\sqrt{ij}$.
+For $i\le3$, $j\ge4$, check $j=4$ and use that $(i+j)/\sqrt j$
+increases for $j\ge4$. The remaining pairs follow by substitution,
+excluding $(1,1)$ throughout.
+
+We claim $Q_d\ge Q_3(Q_4/Q_3)^{d-3}$ for every $d\ge2$, with
+strictness except at 3 and 4. Indeed
+\[
+ Q_2=27/8,\qquad Q_3=6\sqrt6,\qquad Q_4=196/3,\qquad
+ Q_2 Q_4>Q_3^2,\qquad Q_5/Q_4>Q_4/Q_3 .
+\]
+The ratios $Q_{d+1}/Q_d$ increase for $d\ge4$, by convexity of
+$d\log d$. Thus \eqref{master} gives
+\[
+ \Z(T)\ge p_1^\ell\theta^{-1}Q_3^m Q_4^h .
+\]
+Equality is possible only for the degree counts $n_3=m,n_4=h$,
+with the degree-four vertices connected and no $(1,4)$ edge,
+by strictness of \eqref{edge} there. This forces exactly the edge
+counts of Case I. All inequalities are equalities in the stated
+construction. \finish
+\newpage
+\heading{Three simultaneous bounds for Case II}
+
+Use the three choices
+\[
+ (s,r)\in\{(1,1),(101/100,1),(1,101/100)\}.
+\]
+In each case put
+\begin{align*}
+ p_3&=\sqrt{28s/5},& p_1&=4/p_3,& p_2&=3/p_1,& p_4&=7/p_3,\\
+ p_5&=9r p_4/8,& p_d&=p_5\sqrt{d/5}\quad(d\ge5),&
+ \theta&=\frac8{r p_4^2},& \xi&=\frac{80}{81r}.
+\end{align*}
+Both factors lie strictly between zero and one. The right side of
+\eqref{edge} is $2\sqrt{ij}$ for $i,j\ge5$, and for $1\le i\le4$,
+$j\ge5$ it suffices to check $j=5$ by the monotonicity used in
+Case I. Here are all the required products, including corrections.
+\[
+\begin{array}{c|ccccc}
+i\backslash j&1&2&3&4&5\\ \hline
+1&-&3&4&5/s&45r/(8s)\\
+2&&63s/20&21s/5&21/4&189r/32\\
+3&&&28s/5&7&63r/8\\
+4&&&&8/r&9\\
+5&&&&&10
+\end{array}
+\]
+This proves \eqref{edge}. Among degrees $1,3,4,5$ the only strict
+inequalities for the choice $(1,1)$ are $(1,5),(3,3),(3,5)$.
+
+Put $u=\sum_{d\ge5}(d-4)n_d$. Counting nonleaves and their degrees
+gives
+\[
+ n_3=m+u-2n_2,\qquad n_4=h+n_2-u-N_5 .
+\]
+In particular $u\ge-m$. We have
+\[
+ Q_2 Q_4>Q_3^2,\qquad
+ Q_d\ge Q_4(Q_5/Q_4)^{d-4}\quad(d\ge5)
+\]
+with strictness for $d>5$. Indeed $Q_2 Q_4=441/(2r)$,
+$Q_3^2=(28s/5)^3$, and
+\[
+ Q_4=8p_4^2/r,\qquad Q_d=2d\,p_d^{d-2}\quad(d\ge5).
+\]
+The successive ratios increase from $d=5$ by convexity of $d\log d$,
+and $Q_6/Q_5=(6/5)^3 p_5>Q_5/Q_4$, equivalently
+$(6/5)^3>(5/4)(9/8)^2r^3$. Thus
+\begin{equation}\label{prod}
+ \prod_{d\ge2}Q_d^{n_d}\ \ge\
+ Q_3^m Q_4^h \left(\frac{Q_3 Q_5}{Q_4^2}\right)^u.
+\end{equation}
+Equality holds precisely when only degrees $3,4,5$ occur among
+nonleaves.
+
+\newpage
+\result{Proof of Case II.}
+Define two constants
+\[
+ B=4^{2m}5^L7^m8^{h-1},\qquad
+ \rr=\frac{4^2\,7\,9^3\,10}{5^2\,8^5}=\frac{5103}{5120}.
+\]
+If $u=0$ then $m\ge0$, and \eqref{master} and \eqref{prod} at
+$(s,r)=(1,1)$ give $\Z(T)\ge B$.
+For $u>0$ we have $N_5>0$ and direct substitution gives
+\begin{equation}\label{simul}
+ \Z(T)\ge B\cdot\frac{81}{80}\,\rr^u
+             s^{2u-L}r^{5u-h+2}.
+\end{equation}
+Indeed $p_1^\ell Q_3^m Q_4^h/\theta=B s^{-L}r^{1-h}$,
+$1/\xi=81r/80$, and $Q_3 Q_5/Q_4^2=\rr s^2 r^5$.
+Here $B$ is only a reference scale when $m<0$.
+
+For $0<u\le H$ using $(1,1)$ gives a strictly decreasing lower
+bound as $u$ increases. For $u>H$ at least one of $2u-L,5u-h+2$
+is at least $u-H$, by the definition of $H$. Use $101/100$ for
+the associated variable and one for the other. Since
+$(101/100)\rr>1$, this gives
+\[
+ \Z(T)> B\cdot(81/80)\rr^H .
+\]
+The argument also covers $H<0$. If $m\ge0$, the choice $u=0$
+is available, and the two alternatives compare by
+\[
+ (81/80)\rr^3>1>(81/80)\rr^4 .
+\]
+If $m<0$ then $u\ge-m>0$, and we already saw $H\ge-m$.
+In either case our lowest bound occurs uniquely at $u=t$.
+
+For equality the choice $(1,1)$ forces only degrees $3,4,5$ among
+nonleaves, with $n_3=m+t,n_4=h-2t,n_5=t$. The vertices of degree
+at least four induce a tree, as do those of degree five when present.
+There are no edges of types $(1,5),(3,3),(3,5)$. Hence each
+degree-three vertex has exactly one degree-four neighbor, since two
+would form a cycle through the connected high-degree set and none
+would disconnect it. These conditions force the edge counts of
+Case II. Conversely the constructions realize every required equality,
+so the minimum is $B$ for $t=0$ and $B(81/80)\rr^t$ for $t>0$.
+This completes the proof of Theorem~3. \finish
+
+\result{The first strict improvement over chemical trees.}
+If a chemical tree is feasible then $m\ge0$ in Theorem~3. In Case II
+its best value is $B$, by the argument for $u=0$. The unrestricted
+minimum is smaller exactly when $H\ge4$, requiring $h\ge22$. As
+$n=2k+h+2$ and $k\ge h$, we need $n\ge68$. At $k=h=22$ we have
+$n=68$, $\ell=46$ and $H=4$. Every minimizer has four vertices of
+degree three, fourteen of degree four and four of degree five.
+
+\newpage
+\heading{Consequences and scope}
+
+The example at order 68 admits a short comparison. For a best chemical
+tree take a path of 22 vertices and fill all available positions with
+leaves until every nonleaf has degree four. For the competing tree
+start with four degree-five vertices on a path, put a degree-four
+vertex in each of the fourteen free positions, and attach four
+degree-three vertices to the degree-four vertices in any distribution
+respecting their available degrees. Complete the prescribed degrees
+with leaves. The two index values are
+\[
+ 5^{46}8^{21}\qquad\text{and}\qquad 4^8 5^{38}7^4 9^{14}10^3 .
+\]
+The latter is smaller by a relative amount of approximately $0.088\%$.
+The integer threshold in Theorem~3 results from the competition
+between the fixed factor $81/80$ and the gain $\rr$ per degree-five
+vertex.
+
+For completeness, the four values of Corollary~2 also come first
+among all simple connected graphs of order $n\ge7$. Adding an edge
+to a spanning tree strictly increases the old factors incident at
+its ends and contributes a new factor at least four. Already four
+times the minimum tree value exceeds all four values in the corollary.
+
+\result{A point about the second minimum.}
+In the notation of \cite[Theorem~2.3, Case~3]{XLLH}, the right
+side of their inequality (2), divided by $4^{n-1}$, is $(15/16)^p$.
+For $p>3$ this is smaller than $(15/16)^3$, so that inequality alone
+does not imply the next displayed bound. The argument in Section~2
+proves the stated second minimum and keeps track of the next two
+values as well.
+
+\result{A limiting case of earlier work.}
+For $\chi_a(T)=\sum_{uv\in E(T)}(d_u+d_v)^a$, Yao
+\cite[Theorem~7]{Y} gives, when $3\le\ell\le(n+2)/3$ and $0<a<1$,
+\[
+ \chi_a(T)\ge \ell(3^a+5^a)+(n-3\ell+2)4^a+(\ell-3)6^a .
+\]
+Subtract $n-1$, divide by $a$, and let $a\downarrow0$. Since
+$(x^a-1)/a\to\log x$, this already gives the numerical lower
+bound of Theorem~1 when $q=\ell$. See also Cui and Zhong \cite{CZ}
+for a related maximum with negative exponents. Strict inequalities
+need not stay strict in the limit. Our proof gives the equality
+conditions directly, extends the formula to shorter arms and treats
+the regime in which vertices of degree four or five become necessary.
+
+The case $13\ell>9n+6$ beyond the star is outside the general
+formula proved here. It would be of interest to determine the next
+changes in the degree counts as the proportion of leaves increases.
+
+\newpage
+\heading{Independent verification and an algorithm for all leaf counts}
+
+An exact dynamic program handles arbitrary feasible orders and leaf
+counts. In particular it supplies a check independent of the degree
+restrictions deduced in the proofs.
+
+Choose a leaf as the initial vertex. A branch is a rooted tree
+attached to an external parent of final degree $p$. All degrees and
+leaf counts refer to the completed tree. Let $D_p(i,b)$ be the least
+product of the factors on the edges in one such branch, including
+the edge to its parent, with $i$ nonleaves and $b+1$ leaves in the
+branch. Write $F_{p,c}(i,b)$ for the analogous minimum for $c$ branches
+with that parent, having altogether $i$ nonleaves and $b+c$ leaves.
+Infeasible states have value $+\infty$. We have $D_p(0,0)=p+1$,
+$D_p(0,b)=+\infty$ for $b>0$, and $F_{p,1}=D_p$.
+
+For $i\ge1$ the first vertex of a branch has some degree $d\ge2$.
+Its $d-1$ children leave an excess leaf count of $b+1-(d-1)$.
+Thus
+\[
+ D_p(i,b)=\min_{2\le d\le b+2}
+      (p+d) F_{d,d-1}(i-1,b-d+2).
+\]
+For $c\ge2$, splitting off one branch gives the convolution
+\[
+ F_{p,c}(i,b)=
+ \min_{\substack{0\le j\le i\\0\le a\le b}}
+        D_p(j,a)\, F_{p,c-1}(i-j,b-a).
+\]
+Every legal choice glues to a tree and every rooted tree gives such
+a choice. Children may be ordered arbitrarily since only the minimum
+is sought. The required answer is $D_1(n-\ell,\ell-2)$, as the
+initial leaf accounts for one vertex and all edges are included.
+Imposing $d\le4$ in the first recurrence gives the corresponding
+chemical minimum. With memoization there are $O(n^4)$ states and
+$O(n^6)$ arithmetic operations on positive integers with $O(n\log n)$
+bits, using the bound $2n$ for each factor.
+
+\result{Reproduction.}
+The implementation \texttt{check.py} tests 361 predictions through
+order 32 and compares the two minima in 330 feasible chemical cases.
+It also obtains the two minima independently at $(68,46)$ and
+compares them with the explicit constructions. The Lean file
+\texttt{Zagreb.lean} constructs these two trees from parent lists.
+It checks that each vertex after the first is joined to one earlier
+vertex, computes degree frequencies and both exact products, and
+proves the strict comparison by kernel reduction. The structural
+optimality arguments in Theorems~1 and~3 are written proofs.
+
+\smallskip
+\noindent{\small\color{quiet}
+The arguments in this paper are independent of computational
+enumeration. OpenAI ChatGPT/Codex assisted with the mathematics,
+writing and verification. This research draft has not been peer
+reviewed. No claim of priority is made.}
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{1pt}
+\bibitem{CZ}
+Q. Cui and L. Zhong,
+\href{https://doi.org/10.1016/j.dam.2017.01.016}{\emph{On the general sum-connectivity index of trees with given number of pendent vertices}},
+Discrete Appl. Math. \textbf{222} (2017), 213--221.
+\bibitem{DS}
+J. Du and X. Sun, \emph{On bond incident degree index of chemical trees
+with a fixed order and a fixed number of leaves}, Appl. Math. Comput.
+\textbf{464} (2024), 128390.
+\href{https://doi.org/10.1016/j.amc.2023.128390}{doi:10.1016/j.amc.2023.128390}.
+\bibitem{EIG}
+M. Eliasi, A. Iranmanesh and I. Gutman,
+\href{https://match.pmf.kg.ac.rs/electronic_versions/Match68/n1/match68n1_217-230.pdf}
+{\emph{Multiplicative versions of first Zagreb index}},
+MATCH Commun. Math. Comput. Chem. \textbf{68} (2012), 217--230.
+\bibitem{XD}
+K. Xu and K. C. Das,
+\href{https://match.pmf.kg.ac.rs/electronic_versions/Match68/n1/match68n1_257-272.pdf}
+{\emph{Trees, unicyclic, and bicyclic graphs extremal with respect to
+multiplicative sum Zagreb index}},
+MATCH Commun. Math. Comput. Chem. \textbf{68} (2012), 257--272.
+\bibitem{XLLH}
+C. Xu, G. Li, Y. Lei and J. Hu,
+\emph{Extremal graphs of multiplicative sum Zagreb index},
+Notes Number Theory Discrete Math. \textbf{32} (2026), 242--253.
+\href{https://doi.org/10.7546/nntdm.2026.32.1.242-253}{doi:10.7546/nntdm.2026.32.1.242-253}.
+\bibitem{Y}
+Y. Yao, \href{https://doi.org/10.30538/psrp-odam2019.0013}{\emph{The smallest sum-connectivity index on trees with $n$ vertices and $k$ pendant vertices}},
+Open J. Discrete Appl. Math. \textbf{2} (2019), 23--30.
+\end{thebibliography}
+\end{document}
